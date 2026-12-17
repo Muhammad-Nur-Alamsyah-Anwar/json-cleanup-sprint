@@ -3,11 +3,11 @@ const fs = require('node:fs');
 const solution = `const fs = require('node:fs');
 
 const data = JSON.parse(fs.readFileSync(0, 'utf8'));
-const seen = new Map();
+const byId = new Map();
 for (const item of data) {
-  if (!seen.has(item.id)) seen.set(item.id, item);
+  if (!byId.has(item.id)) byId.set(item.id, item);
 }
-const out = [...seen.values()].sort((a, b) => Number(a.id) - Number(b.id));
+const out = Array.from(byId.values()).sort((a, b) => Number(a.id) - Number(b.id));
 process.stdout.write(JSON.stringify(out));
 `;
 
